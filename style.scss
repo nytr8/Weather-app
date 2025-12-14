@@ -1,0 +1,401 @@
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+}
+
+/* ================= VARIABLES ================= */
+$glass-bg: rgba(255, 255, 255, 0.08);
+$card-bg: rgba(31, 31, 31, 0.37);
+$border-color: rgb(54, 54, 54);
+$text-muted: rgb(167, 167, 167);
+$radius-lg: 30px;
+$radius-md: 20px;
+
+/* ================= MIXINS ================= */
+@mixin flex($dir: row, $jc: center, $ai: center) {
+  display: flex;
+  flex-direction: $dir;
+  justify-content: $jc;
+  align-items: $ai;
+}
+
+@mixin glass {
+  background: $glass-bg;
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(200%);
+}
+
+@mixin card {
+  border-radius: $radius-lg;
+  overflow: hidden;
+  border: 1px solid $border-color;
+  @include glass;
+}
+
+@mixin gradient($dir, $from, $to) {
+  background: linear-gradient($dir, $from, $to);
+}
+
+@mixin stat-card {
+  padding: 20px;
+  border-radius: $radius-md;
+  background-color: $card-bg;
+  backdrop-filter: blur(50px);
+  @include flex(column, space-between, center);
+  text-align: center;
+
+  h3 {
+    align-self: flex-start;
+    font-size: 20px;
+    color: $text-muted;
+  }
+
+  h4 {
+    font-size: 50px;
+  }
+}
+
+@mixin blur-icon($widt: 200px) {
+  width: $widt;
+  filter: saturate(0%) brightness(150%);
+}
+
+/* ================= MAIN LAYOUT ================= */
+main {
+  height: 100%;
+  padding: 30px;
+  background-color: rgb(28, 28, 28);
+
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 0.6fr 4fr 7fr;
+  grid-template-rows: 4fr 1fr 1fr 2fr;
+  grid-template-areas:
+    "topleft topmid topright"
+    "topleft mid topright"
+    "topleft botmid topright"
+    "topleft botmid botright";
+
+  /* ================= LEFT PANEL ================= */
+  .topleft {
+    grid-area: topleft;
+    padding: 30px 0;
+    text-align: center;
+
+    @include card;
+    @include gradient(to bottom, #28475d, #232323);
+    @include flex(column, space-between);
+
+    div {
+      width: 100%;
+      gap: 30px;
+      @include flex(column);
+
+      p {
+        height: 60px;
+        width: 100%;
+        @include flex;
+
+        i {
+          font-size: 30px;
+          color: $text-muted;
+        }
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.07);
+          border-left: 3px solid white;
+        }
+      }
+
+      img {
+        width: 40%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+    }
+  }
+
+  /* ================= TOP MID ================= */
+  .topmid {
+    grid-area: topmid;
+    color: white;
+    padding: 10px 30px;
+
+    @include card;
+    @include gradient(to bottom, #28475d, #232323);
+    @include flex(column);
+
+    .top {
+      height: 70%;
+      @include flex(row, space-between, flex-start);
+
+      h2 {
+        font-size: 70px;
+        font-weight: 500;
+      }
+
+      p {
+        font-size: 25px;
+        font-weight: 500;
+      }
+
+      i {
+        font-size: 80px;
+      }
+
+      .top-right p {
+        height: 80px;
+        width: 80px;
+        font-size: 30px;
+        border-radius: 50%;
+        background: rgba(80, 80, 80, 0.58);
+        @include flex;
+      }
+    }
+
+    .bot {
+      height: 30%;
+      gap: 10px;
+      padding: 20px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      @include flex(column, flex-start, flex-start);
+
+      p {
+        gap: 10px;
+        color: $text-muted;
+        @include flex(row, flex-start);
+      }
+    }
+  }
+
+  /* ================= RIGHT TOP ================= */
+  .topright {
+    grid-area: topright;
+    padding: 20px;
+    color: white;
+
+    @include card;
+    @include gradient(to right, #28475d, #232323);
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+
+    .wind,
+    .uv,
+    .sunrise {
+      @include stat-card;
+
+      #anim,
+      #uv,
+      #sunrise {
+        @include blur-icon;
+      }
+      #sunrise {
+        @include blur-icon(400px);
+      }
+    }
+  }
+
+  /* ================= MID BAR ================= */
+  .mid {
+    grid-area: mid;
+    padding: 0 20px;
+    color: white;
+
+    @include card;
+    @include gradient(to left, #28475d86, #232323);
+    @include flex(row, space-between);
+
+    h4 {
+      font-size: 25px;
+      font-weight: 500;
+    }
+
+    p {
+      padding: 10px;
+      border-radius: 20px;
+      background: rgba(80, 80, 80, 0.58);
+    }
+  }
+
+  /* ================= BOTTOM MID ================= */
+  .botmid {
+    grid-area: botmid;
+    @include card;
+    @include gradient(to top, #28475d, #232323);
+    @include flex(column);
+
+    .container {
+      width: 80%;
+      height: 70px;
+      color: white;
+      font-size: 25px;
+      border-bottom: 1px solid rgba(182, 182, 182, 0.27);
+      @include flex(row, space-between);
+    }
+  }
+
+  /* ================= BOTTOM RIGHT ================= */
+  .botright {
+    grid-area: botright;
+    padding: 20px;
+    color: white;
+
+    @include card;
+    @include gradient(to right, #28475d, #232323);
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+
+    > div {
+      @include stat-card;
+
+      h3 {
+        width: 100%;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 8px 0;
+      }
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  main {
+    padding: 20px;
+
+    grid-template-columns: 1fr 2fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "topleft topmid"
+      "topleft mid"
+      "topleft botmid"
+      "topright topright"
+      "botright botright";
+
+    .topmid {
+      .top {
+        h2 {
+          font-size: 50px;
+        }
+
+        i {
+          font-size: 60px;
+        }
+      }
+    }
+
+    .topright,
+    .botright {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+  }
+}
+@media (max-width: 768px) {
+  main {
+    padding: 15px;
+
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "topleft"
+      "topmid"
+      "mid"
+      "topright"
+      "botmid"
+      "botright";
+
+    .topleft {
+      flex-direction: row;
+      padding: 15px;
+
+      div {
+        flex-direction: row;
+        justify-content: space-around;
+
+        img {
+          width: 60px;
+        }
+
+        p {
+          height: auto;
+          padding: 10px;
+        }
+      }
+    }
+
+    .topmid {
+      padding: 20px;
+
+      .top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+
+        h2 {
+          font-size: 42px;
+        }
+
+        p {
+          font-size: 18px;
+        }
+
+        i {
+          font-size: 50px;
+        }
+      }
+    }
+
+    .mid {
+      flex-direction: column;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .botmid {
+      .container {
+        width: 100%;
+        font-size: 20px;
+      }
+    }
+  }
+}
+@media (max-width: 480px) {
+  main {
+    padding: 10px;
+    gap: 15px;
+
+    .topmid .top h2 {
+      font-size: 34px;
+    }
+
+    .topmid .top p {
+      font-size: 16px;
+    }
+
+    .stat-card h4 {
+      font-size: 36px;
+    }
+
+    .stat-card h3 {
+      font-size: 16px;
+    }
+
+    .blur-icon {
+      width: 100px;
+    }
+  }
+}
