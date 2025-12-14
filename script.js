@@ -20,21 +20,21 @@ function uiAnimations() {
     renderer: "svg",
     loop: true,
     autoplay: true,
-    path: "Wind farm.json",
+    path: "wind-farm.json",
   });
   lottie.loadAnimation({
     container: document.getElementById("uvAnim"),
     renderer: "svg",
     loop: true,
     autoplay: true,
-    path: "uv index.json",
+    path: "uv-index.json",
   });
   lottie.loadAnimation({
     container: document.getElementById("sunriseAnim"),
     renderer: "svg",
     loop: true,
     autoplay: true,
-    path: "Dark Mode.json",
+    path: "dark-mode.json",
   });
 }
 function loadWeatherAnimation(code) {
@@ -64,12 +64,12 @@ function loadForecastAnimation(code, container) {
   let path = "";
 
   if (code === 0) path = "sun.json";
-  else if (code <= 2) path = "partly-cloudy.json";
+  else if (code <= 2) path = "cloudy.json";
   else if (code === 3) path = "cloudy.json";
   else if (code <= 48) path = "fog.json";
   else if (code <= 67) path = "rain.json";
   else if (code <= 77) path = "snow.json";
-  else if (code <= 82) path = "showers.json";
+  else if (code <= 82) path = "rain.json";
   else path = "storm.json";
 
   lottie.loadAnimation({

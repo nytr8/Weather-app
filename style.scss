@@ -169,7 +169,7 @@ main {
           width: 100%;
           font-size: 30px;
           border-radius: 20px;
-          background: rgba(80, 80, 80, 0.58);
+          background-color: rgba(80, 80, 80, 0.58);
           @include flex;
           overflow: hidden;
 
@@ -191,7 +191,12 @@ main {
           i {
             padding: 10px;
             font-size: 30px;
+            height: 100%;
+            width: 30%;
             // pointer-events: none;
+          }
+          i:hover {
+            color: grey;
           }
         }
       }
@@ -278,6 +283,9 @@ main {
       font-size: 25px;
       border-bottom: 1px solid rgba(182, 182, 182, 0.27);
       @include flex(row, space-between);
+      div {
+        justify-content: start;
+      }
       p {
         font-size: 15px;
       }
