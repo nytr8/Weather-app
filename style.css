@@ -95,11 +95,12 @@ main .topmid {
   align-items: center;
 }
 main .topmid .top {
+  width: 100%;
   height: 70%;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
 }
 main .topmid .top h2 {
   font-size: 70px;
@@ -112,26 +113,57 @@ main .topmid .top p {
 main .topmid .top i {
   font-size: 80px;
 }
+main .topmid .top .top-left {
+  width: 70%;
+}
+main .topmid .top .top-left #cloud {
+  width: 100px;
+  height: 100px;
+}
+main .topmid .top .top-right {
+  align-self: flex-start;
+}
 main .topmid .top .top-right p {
-  height: 80px;
-  width: 80px;
+  height: 100%;
+  width: 100%;
   font-size: 30px;
-  border-radius: 50%;
+  border-radius: 20px;
   background: rgba(80, 80, 80, 0.58);
   display: flex;
   flex-direction: row;
   justify-content: center;
   align-items: center;
+  overflow: hidden;
+}
+main .topmid .top .top-right p input,
+main .topmid .top .top-right p textarea,
+main .topmid .top .top-right p select,
+main .topmid .top .top-right p button {
+  all: unset;
+  box-sizing: border-box;
+}
+main .topmid .top .top-right p input {
+  font-size: 20px;
+  height: 100%;
+  width: 100%;
+  border: none;
+  padding: 20px;
+  background-color: rgba(128, 128, 128, 0);
+}
+main .topmid .top .top-right p i {
+  padding: 10px;
+  font-size: 30px;
 }
 main .topmid .bot {
+  width: 100%;
   height: 30%;
   gap: 10px;
   padding: 20px 0;
   border-top: 1px solid rgba(255, 255, 255, 0.2);
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  align-items: flex-start;
+  justify-content: center;
+  align-items: center;
 }
 main .topmid .bot p {
   gap: 10px;
@@ -156,9 +188,9 @@ main .topright {
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 20px;
 }
-main .topright .wind,
-main .topright .uv,
-main .topright .sunrise {
+main .topright #wind,
+main .topright #uv,
+main .topright #sunrise {
   padding: 20px;
   border-radius: 20px;
   background-color: rgba(31, 31, 31, 0.37);
@@ -170,33 +202,33 @@ main .topright .sunrise {
   align-items: center;
   text-align: center;
 }
-main .topright .wind h3,
-main .topright .uv h3,
-main .topright .sunrise h3 {
+main .topright #wind h3,
+main .topright #uv h3,
+main .topright #sunrise h3 {
   align-self: flex-start;
   font-size: 20px;
   color: rgb(167, 167, 167);
 }
-main .topright .wind h4,
-main .topright .uv h4,
-main .topright .sunrise h4 {
+main .topright #wind h4,
+main .topright #uv h4,
+main .topright #sunrise h4 {
   font-size: 50px;
 }
-main .topright .wind #anim,
-main .topright .wind #uv,
-main .topright .wind #sunrise,
-main .topright .uv #anim,
-main .topright .uv #uv,
-main .topright .uv #sunrise,
-main .topright .sunrise #anim,
-main .topright .sunrise #uv,
-main .topright .sunrise #sunrise {
+main .topright #wind #windAnim,
+main .topright #wind #uvAnim,
+main .topright #wind #sunriseAnim,
+main .topright #uv #windAnim,
+main .topright #uv #uvAnim,
+main .topright #uv #sunriseAnim,
+main .topright #sunrise #windAnim,
+main .topright #sunrise #uvAnim,
+main .topright #sunrise #sunriseAnim {
   width: 200px;
   filter: saturate(0%) brightness(150%);
 }
-main .topright .wind #sunrise,
-main .topright .uv #sunrise,
-main .topright .sunrise #sunrise {
+main .topright #wind #sunriseAnim,
+main .topright #uv #sunriseAnim,
+main .topright #sunrise #sunriseAnim {
   width: 400px;
   filter: saturate(0%) brightness(150%);
 }
@@ -249,6 +281,13 @@ main .botmid .container {
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
+}
+main .botmid .container p {
+  font-size: 15px;
+}
+main .botmid .container .forecast-icon {
+  width: 30px;
+  height: 30px;
 }
 main .botright {
   grid-area: botright;

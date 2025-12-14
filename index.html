@@ -32,105 +32,80 @@
         <div class="topmid">
             <div class="top">
                 <div class="top-left">
-                    <p class="cloud"><i class="ri-thunderstorms-fill"></i></p>
-                    <h2>20c</h2>
-                    <p>rainy stormy clouds</p>
+                    <p id="cloud"></p>
+                    <h2 id="temeratureDiv">0</h2>
+                    <p id="forcastDetails"></p>
                 </div>
 
                 <div class="top-right">
                     <p>
-                        <i class="ri-search-line"></i>
+                        <input id="cityInput" type="text" name="city" id="enterCity" placeholder="enter city name">
+                        <i id="search" class="ri-search-line"></i>
                     </p>
+
                 </div>
             </div>
             <div class="bot">
-                <p><i class="ri-map-pin-line"></i> <span>califoernia, us</span></p>
-                <p><i class="ri-calendar-2-line"></i> <span>20 jan 2025, 5:01 A.M</span></p>
+                <p><i class="ri-map-pin-line"></i> <span id="citynameDiv"></span></p>
+                <p><i class="ri-calendar-2-line"></i> <span id="dateTimeDiv"></span></p>
             </div>
         </div>
         <div class="topright">
-            <div class="wind">
+            <div id="wind">
                 <h3>wind status</h3>
-                <div id="anim">
+                <div id="windAnim">
 
                 </div>
-                <h4>7.90 km/h</h4>
+                <h4 id="windstatusdiv">0 km/h</h4>
             </div>
-            <div class="uv">
+            <div id="uv">
                 <h3>uv index</h3>
-                <div id="uv">
+                <div id="uvAnim">
 
                 </div>
-                <h4>7.90 uv</h4>
+                <h4 id="uvIndexdiv">0 </h4>
             </div>
-            <div class="sunrise">
+            <div id="sunrise">
                 <h3>sunrise/sunset</h3>
-                <div id="sunrise">
+                <div id="sunriseAnim">
 
                 </div>
-                <h4>5.50 A.M</h4>
+                <h4 id="timediv">0 </h4>
             </div>
         </div>
         <div class="mid">
             <h4>7 days forcast</h4>
-            <p>7 day <i class="ri-arrow-drop-down-line"></i></p>
+            <p> <i class="ri-arrow-drop-down-line"></i></p>
         </div>
         <div class="botmid">
             <div class="container">
                 <div class="logo">
-                    <i class="ri-cloudy-line"></i>
+                    <div class="forecast-icon"></div>
                 </div>
                 <div class="temps">
-                    <p>29.c</p>
+                    <p></p>
                 </div>
                 <div class="dates">
-                    <p>25 july</p>
+                    <p></p>
                 </div>
                 <div class="days">
-                    <p>monday</p>
+                    <p></p>
                 </div>
             </div>
-            <div class="container">
-                <div class="logo">
-                    <i class="ri-cloudy-line"></i>
-                </div>
-                <div class="temps">
-                    <p>29.c</p>
-                </div>
-                <div class="dates">
-                    <p>25 july</p>
-                </div>
-                <div class="days">
-                    <p>monday</p>
-                </div>
-            </div>
-            <div class="container">
-                <div class="logo">
-                    <i class="ri-cloudy-line"></i>
-                </div>
-                <div class="temps">
-                    <p>29.c</p>
-                </div>
-                <div class="dates">
-                    <p>25 july</p>
-                </div>
-                <div class="days">
-                    <p>monday</p>
-                </div>
-            </div>
+
         </div>
         <div class="botright">
             <div id="humidity">
                 <h3>humidity</h3>
-                <h4>84%</h4>
+                <h4 id="humidityDiv">0%</h4>
             </div>
             <div id="visiblity">
                 <h3>visiblity</h3>
-                <h4>0.3 km</h4>
+                <h4 id="visiblityDiv">0 km</h4>
             </div>
             <div id="felsLike">
                 <h3>feels like</h3>
-                <h4>42</h4>
+                <h4 id="feelslikeDiv">0</h4>
             </div>
         </div>
     </main>

@@ -137,8 +137,9 @@ main {
     @include flex(column);
 
     .top {
+      width: 100%;
       height: 70%;
-      @include flex(row, space-between, flex-start);
+      @include flex(row, space-between, center);
 
       h2 {
         font-size: 70px;
@@ -153,23 +154,56 @@ main {
       i {
         font-size: 80px;
       }
+      .top-left {
+        width: 70%;
+        #cloud {
+          width: 100px;
+          height: 100px;
+        }
+      }
 
-      .top-right p {
-        height: 80px;
-        width: 80px;
-        font-size: 30px;
-        border-radius: 50%;
-        background: rgba(80, 80, 80, 0.58);
-        @include flex;
+      .top-right {
+        align-self: flex-start;
+        p {
+          height: 100%;
+          width: 100%;
+          font-size: 30px;
+          border-radius: 20px;
+          background: rgba(80, 80, 80, 0.58);
+          @include flex;
+          overflow: hidden;
+
+          input,
+          textarea,
+          select,
+          button {
+            all: unset;
+            box-sizing: border-box;
+          }
+          input {
+            font-size: 20px;
+            height: 100%;
+            width: 100%;
+            border: none;
+            padding: 20px;
+            background-color: rgba(128, 128, 128, 0);
+          }
+          i {
+            padding: 10px;
+            font-size: 30px;
+            // pointer-events: none;
+          }
+        }
       }
     }
 
     .bot {
+      width: 100%;
       height: 30%;
       gap: 10px;
       padding: 20px 0;
       border-top: 1px solid rgba(255, 255, 255, 0.2);
-      @include flex(column, flex-start, flex-start);
+      @include flex(column, center, center);
 
       p {
         gap: 10px;
@@ -192,17 +226,17 @@ main {
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 20px;
 
-    .wind,
-    .uv,
-    .sunrise {
+    #wind,
+    #uv,
+    #sunrise {
       @include stat-card;
 
-      #anim,
-      #uv,
-      #sunrise {
+      #windAnim,
+      #uvAnim,
+      #sunriseAnim {
         @include blur-icon;
       }
-      #sunrise {
+      #sunriseAnim {
         @include blur-icon(400px);
       }
     }
@@ -244,6 +278,13 @@ main {
       font-size: 25px;
       border-bottom: 1px solid rgba(182, 182, 182, 0.27);
       @include flex(row, space-between);
+      p {
+        font-size: 15px;
+      }
+      .forecast-icon {
+        width: 30px;
+        height: 30px;
+      }
     }
   }
 
